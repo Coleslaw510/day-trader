@@ -1,0 +1,71 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "159E10C2-4335-4C2A-8EC6-2F0DE672A59D",
+        "deviceName" : "iPhone 16 Pro",
+        "exportedFileName" : "FD1433A5-C6A8-47D2-B77A-8F3597E6E07F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "07-learn_0_D2906405-D2BD-4508-9171-6C25BA053D1C.png",
+        "timestamp" : 1797301181.955
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "159E10C2-4335-4C2A-8EC6-2F0DE672A59D",
+        "deviceName" : "iPhone 16 Pro",
+        "exportedFileName" : "400DC856-A675-480F-B49D-BA41B19E6508.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "06-activity_0_0726C6FD-5DFC-4884-8CB3-C1A2B93BA544.png",
+        "timestamp" : 1797301179.176
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "159E10C2-4335-4C2A-8EC6-2F0DE672A59D",
+        "deviceName" : "iPhone 16 Pro",
+        "exportedFileName" : "6FE120D9-1E13-4DA2-A579-C0DC5FF02E8C.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "05-portfolio-with-position_0_EA33B276-89B5-4AD0-A9AC-E54E4BC4B8AA.png",
+        "timestamp" : 1797301174.802
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "159E10C2-4335-4C2A-8EC6-2F0DE672A59D",
+        "deviceName" : "iPhone 16 Pro",
+        "exportedFileName" : "781FC058-00E3-41DE-955D-DF8151F458EA.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "04-trade-ticket_0_604AA053-BFE5-4B4B-B64B-EA95D05B3C36.png",
+        "timestamp" : 1797301164.773
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "159E10C2-4335-4C2A-8EC6-2F0DE672A59D",
+        "deviceName" : "iPhone 16 Pro",
+        "exportedFileName" : "E3DFD166-C9AA-41F7-8248-4BF0FBB8D79D.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "03-symbol-detail_0_2149EA10-CC73-46A8-8791-8E9F37CE7B3C.png",
+        "timestamp" : 1797301152.814
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "159E10C2-4335-4C2A-8EC6-2F0DE672A59D",
+        "deviceName" : "iPhone 16 Pro",
+        "exportedFileName" : "D2059DD3-F4F6-4B7B-98B7-D4CE7AAB9EB9.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "02-markets_0_713131E2-2305-461B-982F-B06A10090132.png",
+        "timestamp" : 1797301142.178
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "159E10C2-4335-4C2A-8EC6-2F0DE672A59D",
+        "deviceName" : "iPhone 16 Pro",
+        "exportedFileName" : "CC52041D-1341-4251-95E5-173E7E588F97.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "01-portfolio_0_EE87A74D-675E-4708-9DB9-D7EB6E443C67.png",
+        "timestamp" : 1797301135.102
+      }
+    ],
+    "testIdentifier" : "SnapshotUITests/testCaptureAllScreens()",
+    "testIdentifierURL" : "test://com.apple.xcode/DayTrader/DayTraderUITests/SnapshotUITests/testCaptureAllScreens"
+  }
+]

@@ -266,7 +266,10 @@ struct EquityCurveView: View {
                 )
                 .foregroundStyle(
                     LinearGradient(
-                        colors: [tint.opacity(0.26), tint.opacity(0.0)],
+                        stops: [
+                            .init(color: tint.opacity(0.22), location: 0),
+                            .init(color: tint.opacity(0.0), location: 0.72)
+                        ],
                         startPoint: .top,
                         endPoint: .bottom
                     )

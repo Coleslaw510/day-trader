@@ -189,7 +189,10 @@ struct PriceChartView: View {
                 )
                 .foregroundStyle(
                     LinearGradient(
-                        colors: [tint.opacity(0.32), tint.opacity(0.02)],
+                        stops: [
+                            .init(color: tint.opacity(0.30), location: 0),
+                            .init(color: tint.opacity(0.0), location: 0.88)
+                        ],
                         startPoint: .top,
                         endPoint: .bottom
                     )

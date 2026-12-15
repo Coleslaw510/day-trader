@@ -120,7 +120,7 @@ struct SymbolDetailView: View {
                     .lineLimit(1)
                 Spacer()
                 if let time = quote?.marketTime {
-                    Text(Fmt.time(time))
+                    Text("as of \(Fmt.time(time))")
                         .font(.system(size: 10))
                         .foregroundStyle(Theme.textTertiary)
                 }
