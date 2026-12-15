@@ -28,6 +28,24 @@ schemes:
       config: Debug
     archive:
       config: Release
+  DayTraderTests:
+    build:
+      targets:
+        DayTrader: all
+        DayTraderTests: [test]
+    test:
+      config: Debug
+      targets:
+        - DayTraderTests
+  DayTraderUITests:
+    build:
+      targets:
+        DayTrader: all
+        DayTraderUITests: [test]
+    test:
+      config: Debug
+      targets:
+        - DayTraderUITests
 
 targets:
   DayTrader:
@@ -41,10 +59,6 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.coleslaw.daytrader
         PRODUCT_NAME: DayTrader
         TARGETED_DEVICE_FAMILY: "1"
-        CODE_SIGN_IDENTITY: ""
-        CODE_SIGNING_REQUIRED: NO
-        CODE_SIGNING_ALLOWED: NO
-        DEVELOPMENT_TEAM: ""
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
@@ -66,3 +80,30 @@ targets:
           - arm64
         ITSAppUsesNonExemptEncryption: false
         NSHumanReadableCopyright: "Simulated trading. No real money involved."
+
+  DayTraderTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: DayTraderTests
+    dependencies:
+      - target: DayTrader
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.coleslaw.daytrader.tests
+        GENERATE_INFOPLIST_FILE: YES
+
+  DayTraderUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: DayTraderUITests
+    dependencies:
+      - target: DayTrader
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.coleslaw.daytrader.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: DayTrader

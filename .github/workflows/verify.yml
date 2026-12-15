@@ -1,0 +1,94 @@
+name: Verify (tests and screenshots)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Run tests on simulator
+    runs-on: macos-15
+    timeout-minutes: 50
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Pick an available iPhone simulator
+        id: sim
+        run: |
+          set -euo pipefail
+          UDID=$(xcrun simctl list devices available | grep -E "iPhone" | head -n 1 | sed -E 's/.*\(([0-9A-Fa-f-]{36})\).*/\1/')
+          if [ -z "${UDID}" ]; then
+            echo "No iPhone simulator found"
+            xcrun simctl list devices available
+            exit 1
+          fi
+          echo "Simulator: ${UDID}"
+          xcrun simctl list devices available | grep -E "iPhone" | head -n 3
+          echo "udid=${UDID}" >> "${GITHUB_OUTPUT}"
+
+      - name: Unit tests (ledger and decoding)
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -project DayTrader.xcodeproj \
+            -scheme DayTraderTests \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -resultBundlePath UnitTests.xcresult \
+            CODE_SIGNING_ALLOWED=NO \
+            2>&1 | tail -n 80
+
+      - name: UI tests (screenshots)
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -project DayTrader.xcodeproj \
+            -scheme DayTraderUITests \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -resultBundlePath UITests.xcresult \
+            CODE_SIGNING_ALLOWED=NO \
+            2>&1 | tail -n 80
+
+      - name: Export screenshots
+        if: always()
+        run: |
+          mkdir -p screenshots
+          if [ -d UITests.xcresult ]; then
+            xcrun xcresulttool export attachments --path UITests.xcresult --output-path screenshots || true
+          fi
+          ls -la screenshots || true
+          cat screenshots/manifest.json 2>/dev/null | head -c 2000 || true
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-screenshots
+          path: screenshots
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcresult
+          path: |
+            UnitTests.xcresult
+            UITests.xcresult
+          if-no-files-found: warn
+          retention-days: 14

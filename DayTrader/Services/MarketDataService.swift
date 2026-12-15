@@ -113,18 +113,24 @@ final class MarketDataService: @unchecked Sendable {
 
         let data = try await request(url)
 
+        return try parseChartData(data, symbolFallback: trimmed)
+    }
+
+    /// Decodes a raw chart payload. Exposed for tests so the response shape can
+    /// be verified against a captured fixture without hitting the network.
+    func parseChartData(_ data: Data, symbolFallback: String) throws -> ChartData {
         let envelope: ChartEnvelope
         do {
             envelope = try JSONDecoder().decode(ChartEnvelope.self, from: data)
         } catch {
-            throw MarketDataError.decoding("Could not read market data for \(trimmed).")
+            throw MarketDataError.decoding("Could not read market data for \(symbolFallback).")
         }
 
         if let apiError = envelope.chart.error, let description = apiError.description {
             throw MarketDataError.decoding(description)
         }
         guard let result = envelope.chart.result?.first else {
-            throw MarketDataError.invalidSymbol(trimmed)
+            throw MarketDataError.invalidSymbol(symbolFallback)
         }
 
         let meta = result.meta
@@ -142,7 +148,7 @@ final class MarketDataService: @unchecked Sendable {
         }
 
         let chartMeta = ChartMeta(
-            symbol: meta.symbol ?? trimmed,
+            symbol: meta.symbol ?? symbolFallback,
             name: meta.shortName ?? meta.longName,
             currency: meta.currency ?? "USD",
             price: meta.regularMarketPrice ?? points.last?.close,
