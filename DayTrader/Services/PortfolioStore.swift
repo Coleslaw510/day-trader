@@ -79,8 +79,15 @@ final class PortfolioStore: ObservableObject {
 
     var previousEquity: Double {
         state.cash + state.positions.values.reduce(0.0) { total, position in
-            let previous = state.previousCloses[position.symbol] ?? position.averageCost
-            return total + position.shares * previous
+            // A position opened today did not own yesterday's close, so its day
+            // change starts from what was actually paid.
+            let baseline: Double
+            if let openedAt = position.openedAt, Calendar.current.isDateInToday(openedAt) {
+                baseline = position.averageCost
+            } else {
+                baseline = state.previousCloses[position.symbol] ?? position.averageCost
+            }
+            return total + position.shares * baseline
         }
     }
 
@@ -125,7 +132,11 @@ final class PortfolioStore: ObservableObject {
             throw TradeError.insufficientFunds(available: state.cash, needed: cost)
         }
 
-        var position = state.positions[ticker] ?? Position(symbol: ticker, shares: 0, averageCost: 0, lastPrice: price)
+        var position = state.positions[ticker]
+            ?? Position(symbol: ticker, shares: 0, averageCost: 0, lastPrice: price, openedAt: Date())
+        if position.shares <= 0 {
+            position.openedAt = Date()
+        }
         let newShares = position.shares + shares
         let newCostBasis = position.costBasis + cost
         position.shares = newShares
@@ -262,7 +273,7 @@ final class PortfolioStore: ObservableObject {
         let now = Date()
         let value = equity
 
-        if let last = state.snapshots.last {
+        if let last = state.snapshots.last, state.snapshots.count > 2 {
             let elapsed = now.timeIntervalSince(last.date)
             if elapsed < 60 {
                 state.snapshots[state.snapshots.count - 1] = EquitySnapshot(id: last.id, date: last.date, equity: value)

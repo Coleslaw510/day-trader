@@ -108,7 +108,7 @@ final class LedgerTests: XCTestCase {
         store.applyQuotes(["AAPL": makeQuote(symbol: "AAPL", price: 110, previousClose: 105)])
 
         XCTAssertEqual(store.equity, 100_100, accuracy: 0.001)
-        XCTAssertEqual(store.dayChange, 50, accuracy: 0.001, "10 shares moving 5 points from the previous close")
+        XCTAssertEqual(store.dayChange, 100, accuracy: 0.001, "A position opened today is measured from what was paid")
         XCTAssertEqual(store.position(for: "AAPL")?.unrealizedPnL ?? 0, 100, accuracy: 0.001)
     }
 

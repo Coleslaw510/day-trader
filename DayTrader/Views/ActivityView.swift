@@ -84,7 +84,7 @@ struct ActivityView: View {
                 Text("·")
                 Text("\(portfolio.positions.count) \(portfolio.positions.count == 1 ? "position" : "positions")")
                 Text("·")
-                Text("\(portfolio.orders.count) open")
+                Text("\(portfolio.orders.count) open order\(portfolio.orders.count == 1 ? "" : "s")")
             }
             .font(.system(size: 11))
             .foregroundStyle(Theme.textTertiary)

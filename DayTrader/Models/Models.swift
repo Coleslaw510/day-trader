@@ -34,6 +34,8 @@ struct Position: Codable, Identifiable, Equatable {
     var shares: Double
     var averageCost: Double
     var lastPrice: Double
+    /// When the position was first opened. Optional so older saved state still decodes.
+    var openedAt: Date?
 
     var id: String { symbol }
     var costBasis: Double { shares * averageCost }
