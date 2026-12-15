@@ -179,15 +179,17 @@ struct PriceChartView: View {
     var height: CGFloat = 200
 
     var body: some View {
+        let bounds = domain
         Chart {
             ForEach(points.indices, id: \.self) { index in
                 AreaMark(
                     x: .value("Time", points[index].date),
-                    y: .value("Price", points[index].close)
+                    yStart: .value("Floor", bounds.lowerBound),
+                    yEnd: .value("Price", points[index].close)
                 )
                 .foregroundStyle(
                     LinearGradient(
-                        colors: [tint.opacity(0.35), tint.opacity(0.02)],
+                        colors: [tint.opacity(0.32), tint.opacity(0.02)],
                         startPoint: .top,
                         endPoint: .bottom
                     )
@@ -202,18 +204,21 @@ struct PriceChartView: View {
                 .lineStyle(StrokeStyle(lineWidth: 2, lineCap: .round, lineJoin: .round))
             }
         }
-        .chartYScale(domain: domain)
+        .chartYScale(domain: bounds)
         .chartXAxis(.hidden)
         .chartYAxis(.hidden)
         .frame(height: height)
+        .clipped()
     }
 
     private var domain: ClosedRange<Double> {
         let closes = points.map { $0.close }
         guard let minValue = closes.min(), let maxValue = closes.max() else { return 0...1 }
-        let span = maxValue - minValue
-        let padding = max(span * 0.15, maxValue * 0.002)
-        return (minValue - padding)...(maxValue + padding)
+        let center = (maxValue + minValue) / 2
+        // Keep at least a 1% window so a small move is not drawn as a cliff.
+        let span = max(maxValue - minValue, max(center * 0.01, 0.5))
+        let padding = span * 0.14
+        return (center - span / 2 - padding)...(center + span / 2 + padding)
     }
 }
 

@@ -149,7 +149,7 @@ struct PortfolioView: View {
         VStack(alignment: .leading, spacing: 10) {
             SectionHeader(
                 title: "Equity curve",
-                trailing: portfolio.snapshots.count > 1 ? "\(portfolio.snapshots.count) points" : nil
+                trailing: portfolio.snapshots.count > 1 ? Fmt.signedPercent(portfolio.totalReturnPercent) : nil
             )
             if portfolio.snapshots.count > 1 {
                 EquityCurveView(
@@ -216,7 +216,7 @@ struct PortfolioView: View {
 
             Sparkline(
                 points: market.sparkline(for: position.symbol),
-                color: Theme.changeColor(position.unrealizedPnL),
+                color: Theme.changeColor(market.quote(for: position.symbol)?.change ?? position.unrealizedPnL),
                 lineWidth: 1.4
             )
             .frame(width: 40, height: 22)
@@ -247,15 +247,17 @@ struct EquityCurveView: View {
     let tint: Color
 
     var body: some View {
+        let bounds = domain
         Chart {
             ForEach(snapshots.indices, id: \.self) { index in
                 AreaMark(
                     x: .value("Time", snapshots[index].date),
-                    y: .value("Equity", snapshots[index].equity)
+                    yStart: .value("Floor", bounds.lowerBound),
+                    yEnd: .value("Equity", snapshots[index].equity)
                 )
                 .foregroundStyle(
                     LinearGradient(
-                        colors: [tint.opacity(0.28), tint.opacity(0.0)],
+                        colors: [tint.opacity(0.26), tint.opacity(0.0)],
                         startPoint: .top,
                         endPoint: .bottom
                     )
@@ -272,7 +274,8 @@ struct EquityCurveView: View {
         }
         .chartXAxis(.hidden)
         .chartYAxis(.hidden)
-        .chartYScale(domain: domain)
+        .chartYScale(domain: bounds)
+        .clipped()
     }
 
     private var domain: ClosedRange<Double> {
@@ -280,8 +283,10 @@ struct EquityCurveView: View {
         guard let minValue = values.min(), let maxValue = values.max() else {
             return 0...1
         }
-        let span = maxValue - minValue
-        let padding = max(span * 0.18, maxValue * 0.001)
-        return (minValue - padding)...(maxValue + padding)
+        let center = (maxValue + minValue) / 2
+        // A flat account should read as flat, not as a cliff.
+        let span = max(maxValue - minValue, max(center * 0.012, 1))
+        let padding = span * 0.16
+        return (center - span / 2 - padding)...(center + span / 2 + padding)
     }
 }

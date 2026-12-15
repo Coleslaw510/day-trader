@@ -38,6 +38,13 @@ final class PortfolioStore: ObservableObject {
             ?? URL(fileURLWithPath: NSTemporaryDirectory())
         storeURL = directory.appendingPathComponent("daytrader-state.json")
 
+        let arguments = ProcessInfo.processInfo.arguments
+        if arguments.contains("-ResetAccountState") {
+            // Used by the UI test run so screenshots always start from a clean account.
+            state = .fresh()
+            return
+        }
+
         if let data = try? Data(contentsOf: storeURL),
            let decoded = try? JSONDecoder().decode(PortfolioState.self, from: data) {
             state = decoded

@@ -80,11 +80,11 @@ struct ActivityView: View {
                 )
             }
             HStack(spacing: 14) {
-                Text("\(portfolio.trades.count) trades")
+                Text("\(portfolio.trades.count) \(portfolio.trades.count == 1 ? "trade" : "trades")")
                 Text("·")
-                Text("\(portfolio.positions.count) positions")
+                Text("\(portfolio.positions.count) \(portfolio.positions.count == 1 ? "position" : "positions")")
                 Text("·")
-                Text("\(portfolio.orders.count) open orders")
+                Text("\(portfolio.orders.count) open")
             }
             .font(.system(size: 11))
             .foregroundStyle(Theme.textTertiary)

@@ -10,6 +10,7 @@ final class SnapshotUITests: XCTestCase {
 
     func testCaptureAllScreens() throws {
         let app = XCUIApplication()
+        app.launchArguments = ["-ResetAccountState"]
         app.launch()
 
         // Portfolio dashboard

@@ -103,18 +103,17 @@ struct TradeSheet: View {
                     amountSection
                     orderTypeSection
                     summarySection
-                    if let message = errorText {
-                        errorBanner(message)
-                    }
-                    submitButton
-                    disclaimer
                 }
                 .padding(.horizontal, 16)
                 .padding(.top, 8)
-                .padding(.bottom, 28)
+                .padding(.bottom, 16)
             }
             .scrollIndicators(.hidden)
+            .scrollDismissesKeyboard(.interactively)
             .background(Theme.background.ignoresSafeArea())
+            .safeAreaInset(edge: .bottom) {
+                bottomBar
+            }
             .navigationTitle("\(side == .buy ? "Buy" : "Sell") \(symbol)")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -293,6 +292,20 @@ struct TradeSheet: View {
             )
         }
         .buttonStyle(.plain)
+    }
+
+    private var bottomBar: some View {
+        VStack(spacing: 10) {
+            if let message = errorText {
+                errorBanner(message)
+            }
+            submitButton
+            disclaimer
+        }
+        .padding(.horizontal, 16)
+        .padding(.top, 10)
+        .padding(.bottom, 8)
+        .background(.ultraThinMaterial)
     }
 
     private var summarySection: some View {
