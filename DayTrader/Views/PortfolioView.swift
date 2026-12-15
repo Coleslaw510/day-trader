@@ -163,9 +163,10 @@ struct PortfolioView: View {
             if portfolio.snapshots.count > 1 {
                 EquityCurveView(
                     snapshots: portfolio.snapshots,
-                    tint: Theme.changeColor(portfolio.totalReturn)
+                    tint: Theme.changeColor(portfolio.totalReturn),
+                    baseline: portfolio.startingCash
                 )
-                .frame(height: 108)
+                .frame(height: 104)
             } else {
                 Text("Your equity curve builds as prices refresh and you place trades.")
                     .font(.system(size: 12))
@@ -254,26 +255,15 @@ struct PortfolioView: View {
 struct EquityCurveView: View {
     let snapshots: [EquitySnapshot]
     let tint: Color
+    var baseline: Double? = nil
 
     var body: some View {
         let bounds = domain
         Chart {
-            ForEach(snapshots.indices, id: \.self) { index in
-                AreaMark(
-                    x: .value("Time", snapshots[index].date),
-                    yStart: .value("Floor", bounds.lowerBound),
-                    yEnd: .value("Equity", snapshots[index].equity)
-                )
-                .foregroundStyle(
-                    LinearGradient(
-                        stops: [
-                            .init(color: tint.opacity(0.22), location: 0),
-                            .init(color: tint.opacity(0.0), location: 0.72)
-                        ],
-                        startPoint: .top,
-                        endPoint: .bottom
-                    )
-                )
+            if let baselineValue = baseline, bounds.contains(baselineValue) {
+                RuleMark(y: .value("Start", baselineValue))
+                    .foregroundStyle(Color.white.opacity(0.16))
+                    .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 4]))
             }
             ForEach(snapshots.indices, id: \.self) { index in
                 LineMark(
@@ -281,7 +271,8 @@ struct EquityCurveView: View {
                     y: .value("Equity", snapshots[index].equity)
                 )
                 .foregroundStyle(tint)
-                .lineStyle(StrokeStyle(lineWidth: 2, lineCap: .round, lineJoin: .round))
+                .lineStyle(StrokeStyle(lineWidth: 2.4, lineCap: .round, lineJoin: .round))
+                .interpolationMethod(.monotone)
             }
         }
         .chartXAxis(.hidden)
