@@ -45,7 +45,16 @@ struct PortfolioView: View {
             HStack {
                 Text("Portfolio value").sectionLabel()
                 Spacer()
-                if let updated = market.lastUpdated {
+                if market.lastError != nil {
+                    HStack(spacing: 4) {
+                        Circle()
+                            .fill(Theme.down)
+                            .frame(width: 5, height: 5)
+                        Text("Prices offline")
+                            .font(.system(size: 10, weight: .medium))
+                            .foregroundStyle(Theme.textTertiary)
+                    }
+                } else if let updated = market.lastUpdated {
                     HStack(spacing: 4) {
                         Circle()
                             .fill(market.isRefreshing ? Theme.accent : Theme.up)

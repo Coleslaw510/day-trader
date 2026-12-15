@@ -9,6 +9,7 @@ final class MarketStore: ObservableObject {
     @Published private(set) var names: [String: String]
     @Published private(set) var lastUpdated: Date?
     @Published private(set) var isRefreshing = false
+    @Published private(set) var lastError: String?
     @Published var searchResults: [SymbolSearchResult] = []
     @Published var isSearching = false
     @Published var searchError: String?
@@ -80,7 +81,11 @@ final class MarketStore: ObservableObject {
         let result = await service.quotes(for: unique)
         isRefreshing = false
 
-        guard !result.isEmpty else { return }
+        guard !result.isEmpty else {
+            lastError = "Prices unavailable"
+            return
+        }
+        lastError = nil
 
         quotes.merge(result) { _, new in new }
 
